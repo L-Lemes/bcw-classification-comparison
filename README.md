@@ -60,6 +60,52 @@ python run_experiments.py
 Leave the environment with `deactivate`. To start over: `rm -rf .venv && ./setup.sh`.
 Check that you are on a native build: `python -c "import platform; print(platform.machine())"` should print `arm64`.
 
+## How to run (Linux)
+
+Install Python 3.15 and its `venv` support using your distribution's packages
+or another Python installer. Confirm that `python3.15 --version` works, then
+run the following from the `bcw_project` directory:
+
+```bash
+python3.15 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python run_experiments.py          # full run
+# python run_experiments.py --quick  # fast smoke test instead
+```
+
+If `venv` is unavailable, install the distribution's Python 3.15 venv package.
+You can also run `./setup.sh` when `python3.15` is on your PATH. Leave the
+environment with `deactivate`; to start over, remove it with `rm -rf .venv`.
+
+## How to run (Windows)
+
+Install Python 3.15 and confirm that `py -3.15 --version` works. From
+PowerShell in the `bcw_project` directory, run:
+
+```powershell
+py -3.15 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python run_experiments.py          # full run
+# python run_experiments.py --quick  # fast smoke test instead
+```
+
+If PowerShell blocks activation, invoke the environment's Python directly,
+without changing the execution policy:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe run_experiments.py --quick
+```
+
+In Command Prompt, activate with `.venv\Scripts\activate.bat` instead. Leave
+an activated environment with `deactivate`. To start over in PowerShell, run
+`Remove-Item -Recurse -Force .venv` and repeat the setup.
+
 ## Outputs
 - `figures/` : 01 class balance, 02 correlation heatmap, 03 PCA variance,
   04 PCA scatter, 05 F1 bars, 06 recall bars, 07 confusion matrix,
