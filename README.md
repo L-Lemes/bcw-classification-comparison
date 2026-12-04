@@ -1,7 +1,6 @@
 # Breast Cancer Wisconsin: classification with KNN, Decision Tree, LDA, SVM and MLP
 
 Final project for *Sistemas Inteligentes* (UFABC).
-Group members: **<fill in the names here>**
 
 ## Goal
 Classify breast tumours as **malignant** or **benign** from 30 numeric features
